@@ -1,0 +1,25 @@
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.paginas {
+    display: flex;
+    justify-content: center;
+    padding: 10px;
+
+li{
+    border: 0.5px solid lightslategray;
+    padding: 10px;
+    text-decoration: none;
+    list-style-type: none;
+    cursor: pointer;
+    color: rgb(81, 81, 251);
+}   
+
+li:hover{
+    background-color: lightgray;
+}
+
+}

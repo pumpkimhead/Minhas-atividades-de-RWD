@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Curso de HTML & CSS — Projeto Vaquita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ocean-dark: #03131f;
+      --ocean-mid: #062236;
+      --ocean-blue: #0a4566;
+      --teal: #1a8c7a;
+      --teal-light: #26c9b0;
+      --cream: #f0ebe0;
+      --text-muted: #7fa8b8;
+    }
+
+    body {
+      background-color: var(--ocean-dark);
+      color: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 2rem;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('aula1/img/Deepsea bg.jpg') center/cover no-repeat;
+      opacity: 0.35;
+      z-index: 0;
+    }
+
+    .hero-rays {
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 600px; height: 100%;
+      background: radial-gradient(ellipse 40% 60% at 50% 0%, rgba(26,140,122,0.18) 0%, transparent 70%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero-content { position: relative; z-index: 2; max-width: 760px; }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--teal-light);
+      border: 1px solid rgba(38,201,176,0.35);
+      padding: 6px 18px;
+      border-radius: 100px;
+      margin-bottom: 2rem;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      line-height: 1.1;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      color: #fff;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--teal-light);
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      max-width: 560px;
+      margin: 0 auto 2.5rem;
+      font-weight: 300;
+    }
+
+    .hero-vaquita {
+      width: 220px;
+      opacity: 0.88;
+      filter: drop-shadow(0 0 40px rgba(26,140,122,0.4));
+      margin-bottom: 2.5rem;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-16px) rotate(2deg); }
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem; left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .scroll-hint::after {
+      content: '';
+      display: block;
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--teal-light), transparent);
+      animation: pulse-line 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse-line {
+      0%, 100% { opacity: 0.3; } 50% { opacity: 1; }
+    }
+
+    .aulas-section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 6rem 2rem 8rem;
+    }
+
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 3rem;
+    }
+
+    .aulas-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .aula-card {
+      display: grid;
+      grid-template-columns: 64px 1fr auto;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 1.75rem 2rem;
+      background: rgba(10, 69, 102, 0.15);
+      border: 1px solid rgba(26,140,122,0.12);
+      border-radius: 0;
+      transition: background 0.25s, border-color 0.25s;
+      text-decoration: none;
+      color: inherit;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .aula-card:first-child { border-radius: 16px 16px 0 0; }
+    .aula-card:last-child  { border-radius: 0 0 16px 16px; }
+
+    .aula-card::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: transparent;
+      transition: background 0.25s;
+    }
+
+    .aula-card.available:hover {
+      background: rgba(10, 69, 102, 0.35);
+      border-color: rgba(38,201,176,0.3);
+      cursor: pointer;
+    }
+
+    .aula-card.available:hover::before {
+      background: var(--teal-light);
+    }
+
+    .aula-card.locked {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .aula-number {
+      width: 64px; height: 64px;
+      border-radius: 12px;
+      border: 1px solid rgba(38,201,176,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--teal-light);
+      flex-shrink: 0;
+    }
+
+    .aula-card.locked .aula-number {
+      color: var(--text-muted);
+      border-color: rgba(127,168,184,0.2);
+    }
+
+    .aula-info {}
+
+    .aula-title {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .aula-desc {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      font-weight: 300;
+    }
+
+    .aula-tags {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .tag {
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 100px;
+      background: rgba(26,140,122,0.12);
+      border: 1px solid rgba(26,140,122,0.25);
+      color: var(--teal-light);
+      letter-spacing: 0.04em;
+    }
+
+    .aula-card.locked .tag {
+      color: var(--text-muted);
+      background: rgba(127,168,184,0.08);
+      border-color: rgba(127,168,184,0.15);
+    }
+
+    .aula-action {
+      flex-shrink: 0;
+    }
+
+    .btn-open {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--teal-light);
+      background: rgba(38,201,176,0.08);
+      border: 1px solid rgba(38,201,176,0.25);
+      padding: 10px 20px;
+      border-radius: 100px;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-open:hover {
+      background: rgba(38,201,176,0.18);
+      color: #fff;
+    }
+
+    .btn-open svg { width: 14px; height: 14px; }
+
+    .lock-icon {
+      color: var(--text-muted);
+      font-size: 18px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 12px;
+      color: rgba(127,168,184,0.4);
+      border-top: 1px solid rgba(26,140,122,0.08);
+    }
+
+    @media (max-width: 600px) {
+      .aula-card { grid-template-columns: 48px 1fr; }
+      .aula-action { grid-column: 2; }
+      .aula-number { width: 48px; height: 48px; font-size: 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="hero::before"></div>
+    <div class="hero-rays"></div>
+    <div class="hero-content">
+      <div class="badge">Responsive Web Design · Atividades Práticas</div>
+      <img class="hero-vaquita" src="aula1/img/Vaquita.png" alt="Vaquita ilustrada">
+      <h1>Minhas atividades<br>de <em>RWD</em></h1>
+      <p>Coleção de atividades práticas desenvolvidas durante as aulas de Responsive Web Design, com HTML, CSS e JavaScript.</p>
+    </div>
+    <div class="scroll-hint">Atividades</div>
+  </section>
+
+  <section class="aulas-section">
+    <p class="section-label">Atividades realizadas</p>
+    <h2 class="section-title">4 Projetos</h2>
+
+    <div class="aulas-list">
+
+      <a class="aula-card available" target="_blank" href="aula1/index.html">
+        <div class="aula-number">01</div>
+        <div class="aula-info">
+          <div class="aula-title">Vaquita-marinha — Sua primeira página</div>
+          <div class="aula-desc">Estrutura HTML básica, imagens, parágrafos, links e estilização com CSS.</div>
+          <div class="aula-tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">Flexbox</span>
+          </div>
+        </div>
+        <div class="aula-action">
+          <span class="btn-open">
+            Acessar
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 8h10M9 4l4 4-4 4"/>
+            </svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="aula-card available" target="_blank" href="aula2/index.html">
+        <div class="aula-number">02</div>
+        <div class="aula-info">
+          <div class="aula-title">Carta do Leitor — Texto e posicionamento</div>
+          <div class="aula-desc">Tipografia, alinhamento de texto, background com imagem e organização de conteúdo.</div>
+          <div class="aula-tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">Flexbox</span>
+          </div>
+        </div>
+        <div class="aula-action">
+          <span class="btn-open">
+            Acessar
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 8h10M9 4l4 4-4 4"/>
+            </svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="aula-card available" target="_blank" href="aula4/index.html">
+        <div class="aula-number">03</div>
+        <div class="aula-info">
+          <div class="aula-title">Paginação — Links e navegação entre páginas</div>
+          <div class="aula-desc">Listas, links, estados de hover e componentes de navegação com HTML e CSS.</div>
+          <div class="aula-tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">Navegação</span>
+          </div>
+        </div>
+        <div class="aula-action">
+          <span class="btn-open">
+            Acessar
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 8h10M9 4l4 4-4 4"/>
+            </svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="aula-card available" target="_blank" href="aula3/index.html">
+        <div class="aula-number">04</div>
+        <div class="aula-info">
+          <div class="aula-title">Calculadora — Introdução ao JavaScript</div>
+          <div class="aula-desc">Eventos, manipulação do DOM, condicionais e lógica de operações com JS.</div>
+          <div class="aula-tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+          </div>
+        </div>
+        <div class="aula-action">
+          <span class="btn-open">
+            Acessar
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 8h10M9 4l4 4-4 4"/>
+            </svg>
+          </span>
+        </div>
+      </a>
+
+      
+
+    </div>
+  </section>
+
+  <footer>
+    @PumpkimHead <br> práticas &mdash; Responsive Web Design
+  </footer>
+
+</body>
+</html>
